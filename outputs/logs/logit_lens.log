@@ -1,0 +1,45 @@
+2026-08-21 23:59:41,342 INFO Loading Qwen/Qwen3.5-9B on cuda (torch.bfloat16) -- only need tokenizer + unembedding weight
+2026-08-21 23:59:44,048 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-21 23:59:44,054 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.5-9B/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json "HTTP/1.1 200 OK"
+2026-08-21 23:59:44,262 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-21 23:59:44,267 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.5-9B/c202236235762e1c871ad0ccb60c8ee5ba337b9a/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-21 23:59:44,387 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/tokenizer_config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-21 23:59:44,393 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.5-9B/c202236235762e1c871ad0ccb60c8ee5ba337b9a/tokenizer_config.json "HTTP/1.1 200 OK"
+2026-08-21 23:59:44,515 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-9B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-08-21 23:59:44,640 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-9B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-08-21 23:59:45,399 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-9B "HTTP/1.1 200 OK"
+2026-08-21 23:59:45,524 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-21 23:59:45,529 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.5-9B/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json "HTTP/1.1 200 OK"
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+2026-08-21 23:59:45,938 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/model.safetensors "HTTP/1.1 404 Not Found"
+2026-08-21 23:59:46,060 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/model.safetensors.index.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-21 23:59:46,084 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.5-9B/c202236235762e1c871ad0ccb60c8ee5ba337b9a/model.safetensors.index.json "HTTP/1.1 200 OK"
+2026-08-21 23:59:46,206 INFO HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3.5-9B/revision/main "HTTP/1.1 200 OK"
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1394.38it/s]
+Loading weights:   0%|          | 0/427 [00:00<?, ?it/s]Loading weights:   0%|          | 1/427 [00:00<04:11,  1.69it/s]Loading weights:   6%|▋         | 27/427 [00:00<00:08, 49.39it/s]Loading weights:  11%|█         | 46/427 [00:00<00:04, 78.18it/s]Loading weights:  15%|█▌        | 66/427 [00:00<00:03, 104.21it/s]Loading weights:  21%|██        | 90/427 [00:01<00:02, 136.78it/s]Loading weights:  26%|██▌       | 110/427 [00:01<00:02, 143.04it/s]Loading weights:  31%|███       | 133/427 [00:01<00:01, 159.92it/s]Loading weights:  36%|███▌      | 152/427 [00:01<00:01, 159.34it/s]Loading weights:  41%|████      | 173/427 [00:01<00:01, 168.77it/s]Loading weights:  45%|████▌     | 194/427 [00:01<00:01, 177.10it/s]Loading weights:  50%|████▉     | 213/427 [00:01<00:01, 171.74it/s]Loading weights:  56%|█████▌    | 239/427 [00:01<00:00, 189.51it/s]Loading weights:  61%|██████    | 259/427 [00:01<00:00, 168.27it/s]Loading weights:  67%|██████▋   | 287/427 [00:02<00:00, 196.18it/s]Loading weights:  72%|███████▏  | 308/427 [00:02<00:00, 184.53it/s]Loading weights:  77%|███████▋  | 330/427 [00:02<00:00, 191.08it/s]Loading weights:  82%|████████▏ | 350/427 [00:02<00:00, 190.68it/s]Loading weights:  87%|████████▋ | 370/427 [00:02<00:00, 180.63it/s]Loading weights:  93%|█████████▎| 395/427 [00:02<00:00, 187.81it/s]Loading weights:  97%|█████████▋| 415/427 [00:02<00:00, 188.81it/s]Loading weights: 100%|██████████| 427/427 [00:02<00:00, 149.76it/s]
+2026-08-21 23:59:50,292 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/generation_config.json "HTTP/1.1 404 Not Found"
+2026-08-21 23:59:50,434 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/config.json "HTTP/1.1 307 Temporary Redirect"
+2026-08-21 23:59:50,440 INFO HTTP Request: HEAD https://huggingface.co/api/resolve-cache/models/Qwen/Qwen3.5-9B/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json "HTTP/1.1 200 OK"
+2026-08-21 23:59:50,564 INFO HTTP Request: HEAD https://huggingface.co/Qwen/Qwen3.5-9B/resolve/main/custom_generate/generate.py "HTTP/1.1 404 Not Found"
+2026-08-21 23:59:50,929 INFO unembedding matrix: (248320, 4096)
+2026-08-21 23:59:51,268 INFO 
+=== tau (layer 30) ===
+2026-08-21 23:59:51,268 INFO promoted: 'tx'(0.08), '.asm'(0.07), '本刊'(0.07), '帮助下'(0.07), '冷气'(0.07), '椒'(0.07), '乏味'(0.07), 'achim'(0.07), 'cov'(0.07), '直'(0.07), '绅'(0.07), '伐'(0.07), '冷了'(0.07), '向日'(0.07), '很想'(0.07)
+2026-08-21 23:59:51,268 INFO suppressed: '认'(-0.08), '认识的'(-0.08), '码'(-0.08), '讴'(-0.08), '劫'(-0.07), 'ナー'(-0.07), '認識'(-0.07), 'ZZ'(-0.07), '河山'(-0.07), 'ihn'(-0.07), '安全问题'(-0.07), ' concerning'(-0.07), 'alas'(-0.07), '不论'(-0.07), '有毒'(-0.07)
+2026-08-21 23:59:51,613 INFO 
+=== epsilon (layer 29) ===
+2026-08-21 23:59:51,613 INFO promoted: 've'(0.08), ' hear'(0.07), '尊重'(0.07), '听到的'(0.07), '情景'(0.07), ' respect'(0.07), ' heard'(0.06), 'ross'(0.06), ' relevant'(0.06), ' hears'(0.06), '��'(0.06), ' hearing'(0.06), 'hear'(0.06), 'Component'(0.06), 'igg'(0.06)
+2026-08-21 23:59:51,614 INFO suppressed: 'Thinking'(-0.08), '雍'(-0.08), ' Thinking'(-0.08), '_codegen'(-0.07), ' ticking'(-0.07), 'เนีย'(-0.07), '磋'(-0.07), ' Trom'(-0.07), '来之'(-0.07), ' Coding'(-0.07), 'roup'(-0.07), 'plug'(-0.07), ' banj'(-0.07), 'usul'(-0.07), ' Бан'(-0.07)
+2026-08-21 23:59:51,948 INFO 
+=== sigma (layer 0) ===
+2026-08-21 23:59:51,949 INFO promoted: '燃烧'(0.08), 'лица'(0.07), ' Acad'(0.07), '�'(0.07), 'adoras'(0.07), 'दान'(0.07), '奏'(0.07), 'hada'(0.06), '(ti'(0.06), '精'(0.06), '/apis'(0.06), '燃'(0.06), '振'(0.06), 'arda'(0.06), 'enor'(0.06)
+2026-08-21 23:59:51,949 INFO suppressed: 'مة'(-0.08), 'okrat'(-0.07), ' earm'(-0.07), 'StateChanged'(-0.07), 'صاص'(-0.06), 'ær'(-0.06), '眼花'(-0.06), ' Осно'(-0.06), '桂圆'(-0.06), '因材'(-0.06), ' Bulk'(-0.06), '企业的发展'(-0.06), '专区'(-0.06), '路交叉口'(-0.06), 'اخت'(-0.06)
+2026-08-21 23:59:52,279 INFO 
+=== tau_orth (layer 30) ===
+2026-08-21 23:59:52,280 INFO promoted: '本刊'(0.07), '绅'(0.07), 'tx'(0.07), 'achim'(0.07), '冷气'(0.07), '乏味'(0.07), '伐'(0.07), '-toolbar'(0.07), '.asm'(0.07), '椒'(0.07), '和风'(0.07), 'tp'(0.07), '帮助下'(0.07), '直'(0.07), '麓'(0.07)
+2026-08-21 23:59:52,280 INFO suppressed: '认识的'(-0.08), '码'(-0.08), '认'(-0.07), '讴'(-0.07), '安全问题'(-0.07), 'ナー'(-0.07), '劫'(-0.07), '河山'(-0.07), ' concerning'(-0.07), 'ZZ'(-0.07), '不开'(-0.07), '認識'(-0.07), 'ihn'(-0.07), 'czyk'(-0.07), '去的'(-0.07)
+2026-08-21 23:59:52,600 INFO 
+=== epsilon_orth (layer 29) ===
+2026-08-21 23:59:52,601 INFO promoted: 've'(0.08), '尊重'(0.07), '情景'(0.07), ' hear'(0.07), '��'(0.07), 'ross'(0.07), ' respect'(0.07), '双手'(0.06), '听到的'(0.06), 'igg'(0.06), '胆小'(0.06), ' relevant'(0.06), '露'(0.06), ' hears'(0.06), ' heard'(0.06)
+2026-08-21 23:59:52,601 INFO suppressed: '_codegen'(-0.08), '吹风'(-0.08), ' Chec'(-0.07), ' назад'(-0.07), ' Thinking'(-0.07), 'Thinking'(-0.07), '磋'(-0.07), 'EXPR'(-0.07), 'usul'(-0.07), '古屋'(-0.07), '廉'(-0.07), 'plug'(-0.07), 'eksu'(-0.07), '雍'(-0.07), ' cuales'(-0.07)
+2026-08-21 23:59:52,602 INFO saved -> outputs/vectors/logit_lens.json

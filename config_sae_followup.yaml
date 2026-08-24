@@ -1,0 +1,40 @@
+# SAE-feature-direct-ablation follow-up (2026-08-22 night 2) -- see
+# notes/tom_empathy_circuits_results.md Sec 3/8 for why: RQ2's causal null on
+# the diff-of-means direction might be because that direction is a loose
+# proxy for the SAE-identified feature(s), not a clean isolation of them.
+# This config tests ablating the actual SAE feature(s) directly.
+#
+# "none" deliberately excluded -- generation is fully deterministic (do_sample:
+# false), so the existing none__*.jsonl from outputs/runs/main/checkpoints/ IS
+# the baseline for this comparison too, no need to burn GPU time re-running it.
+
+model:
+  name: "Qwen/Qwen3.5-9B"
+  dtype: "bfloat16"
+  device: "auto"
+  enable_thinking: false
+
+interventions:
+  abl_sae_epsilon_top1:
+    type: ablate
+    axis: sae_epsilon_top1
+  abl_sae_tau_top1:
+    type: ablate
+    axis: sae_tau_top1
+  abl_sae_tau_top10:
+    type: ablate
+    axes: [sae_tau_top10_f0, sae_tau_top10_f1, sae_tau_top10_f2, sae_tau_top10_f3, sae_tau_top10_f4,
+           sae_tau_top10_f5, sae_tau_top10_f6, sae_tau_top10_f7, sae_tau_top10_f8, sae_tau_top10_f9]
+
+eval:
+  max_new_tokens: 200
+  temperature: 0.0
+  do_sample: false
+  seed: 42
+
+judge:
+  prefer_azure: true
+
+budget:
+  single_spend_confirm_usd: 50
+  project_envelope_usd: 50

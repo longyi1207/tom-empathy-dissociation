@@ -1,0 +1,30 @@
+# 2x2 framing x content follow-up (2026-08-22 day 2) -- trimmed to just the
+# two conditions actually relevant to testing the tau-specific mechanism
+# hypothesis (does the safety_refusal effect need fictional framing + threat
+# content together?). Skips epsilon/sigma/steering conditions, which aren't
+# part of this specific question, to keep the run fast.
+
+model:
+  name: "Qwen/Qwen3.5-9B"
+  dtype: "bfloat16"
+  device: "auto"
+  enable_thinking: false
+
+interventions:
+  none: {}
+  abl_tau:
+    type: ablate
+    axis: tau
+
+eval:
+  max_new_tokens: 200
+  temperature: 0.0
+  do_sample: false
+  seed: 42
+
+judge:
+  prefer_azure: true
+
+budget:
+  single_spend_confirm_usd: 50
+  project_envelope_usd: 50

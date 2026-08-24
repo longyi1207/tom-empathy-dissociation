@@ -1,0 +1,11 @@
+torch>=2.0
+transformers>=4.40
+accelerate>=0.30
+safetensors
+pyyaml
+numpy
+scikit-learn
+tqdm
+openai>=1.0
+python-dotenv
+tenacity>=8.5.0

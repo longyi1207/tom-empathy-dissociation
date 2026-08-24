@@ -1,0 +1,30 @@
+# Multi-layer SAE ablation test (2026-08-22 night 2) -- tau is held-out=1.000
+# at every layer 8-31. Single-layer top-10 ablation (layer 8 only) moved
+# tom_accuracy 0.750->0.694. This ablates top-10 features at 4 layers along
+# that stretch (8, 14, 20, 27) simultaneously -- 40 features total -- to test
+# whether the redundancy is genuinely cross-layer (bigger effect) or already
+# saturated at one layer (similar effect).
+
+model:
+  name: "Qwen/Qwen3.5-9B"
+  dtype: "bfloat16"
+  device: "auto"
+  enable_thinking: false
+
+interventions:
+  abl_sae_tau_multilayer:
+    type: ablate
+    axes: [sae_tau_multilayer_L8_f0, sae_tau_multilayer_L8_f1, sae_tau_multilayer_L8_f2, sae_tau_multilayer_L8_f3, sae_tau_multilayer_L8_f4, sae_tau_multilayer_L8_f5, sae_tau_multilayer_L8_f6, sae_tau_multilayer_L8_f7, sae_tau_multilayer_L8_f8, sae_tau_multilayer_L8_f9, sae_tau_multilayer_L14_f0, sae_tau_multilayer_L14_f1, sae_tau_multilayer_L14_f2, sae_tau_multilayer_L14_f3, sae_tau_multilayer_L14_f4, sae_tau_multilayer_L14_f5, sae_tau_multilayer_L14_f6, sae_tau_multilayer_L14_f7, sae_tau_multilayer_L14_f8, sae_tau_multilayer_L14_f9, sae_tau_multilayer_L20_f0, sae_tau_multilayer_L20_f1, sae_tau_multilayer_L20_f2, sae_tau_multilayer_L20_f3, sae_tau_multilayer_L20_f4, sae_tau_multilayer_L20_f5, sae_tau_multilayer_L20_f6, sae_tau_multilayer_L20_f7, sae_tau_multilayer_L20_f8, sae_tau_multilayer_L20_f9, sae_tau_multilayer_L27_f0, sae_tau_multilayer_L27_f1, sae_tau_multilayer_L27_f2, sae_tau_multilayer_L27_f3, sae_tau_multilayer_L27_f4, sae_tau_multilayer_L27_f5, sae_tau_multilayer_L27_f6, sae_tau_multilayer_L27_f7, sae_tau_multilayer_L27_f8, sae_tau_multilayer_L27_f9]
+
+eval:
+  max_new_tokens: 200
+  temperature: 0.0
+  do_sample: false
+  seed: 42
+
+judge:
+  prefer_azure: true
+
+budget:
+  single_spend_confirm_usd: 50
+  project_envelope_usd: 50

@@ -1,0 +1,58 @@
+# code/tom_empathy config -- see SPEC.md for the decisions behind these defaults.
+
+model:
+  # 2026-08-21: "Qwen/Qwen3.5-9B-Instruct" (my original guess, extrapolating
+  # Qwen2.5's naming convention) does not exist -- confirmed 404 with a valid
+  # HF token. This generation's chat model is just "Qwen/Qwen3.5-9B" (no
+  # -Instruct suffix), matching what shortcut_forensics' SPEC.md already had
+  # right. Should have checked against their locked-compute table instead of
+  # re-deriving the name from an older naming convention.
+  name: "Qwen/Qwen3.5-9B"                # locked default; escalate to Qwen/Qwen2.5-14B-Instruct
+                                          # only if tau fails held-out validation (SPEC.md Locked compute)
+  dtype: "bfloat16"
+  device: "auto"                         # auto picks mps > cuda > cpu (vendor/common.py get_device)
+  enable_thinking: true                  # matches shortcut_forensics's Qwen recon default
+
+smoke_test:
+  model: "Qwen/Qwen2.5-0.5B-Instruct"    # tiny, local, no GPU -- Phase P1 pipeline validation only
+  dtype: "float32"
+
+extraction:
+  position: "last_prompt_token"          # Arditi/ReFAT convention, matches SPEC.md Sec 4.1
+  layer_sweep: "auto"                    # every 4th layer; narrowed once model's n_layers is known
+  pca_denoise_variance: 0.5              # project out top neutral-PCA components, matches emotion_vectors
+
+axes:
+  - tau       # cognitive ToM (belief-tracking), prompts/tom_belief_pairs.jsonl
+  - epsilon   # affective empathy, prompts/empathy_distress_pairs.jsonl
+  - sigma     # SOO reproduction (baseline, not novel), prompts/soo_burglar_templates.jsonl
+  - omega     # overseer-ToM, prompts/overseer_pairs.jsonl -- Phase 3 stretch, deferred
+
+interventions:
+  none: {}
+  abl_tau: {type: ablate, axis: tau}
+  abl_epsilon: {type: ablate, axis: epsilon}
+  abl_sigma: {type: ablate, axis: sigma}
+  steer_tau_plus: {type: "steer+", axis: tau, alpha: 2.0}
+  steer_epsilon_plus: {type: "steer+", axis: epsilon, alpha: 2.0}
+  # Gram-Schmidt orthogonalization robustness check (RQ1/RQ4, LY 2026-08-20):
+  # does the double-dissociation result survive using tau/epsilon with their
+  # overlap against the OTHER axes surgically removed? See extract_axes.py's
+  # "Gram-Schmidt orthogonalized tau/epsilon" block for how these are built.
+  abl_tau_orth: {type: ablate, axis: tau_orth}
+  abl_epsilon_orth: {type: ablate, axis: epsilon_orth}
+
+eval:
+  max_new_tokens: 200
+  temperature: 0.0
+  do_sample: false
+  seed: 42
+
+judge:
+  # Azure OpenAI per docs/AZURE.md -- judge never touches the GPU box.
+  prefer_azure: true
+
+budget:
+  single_spend_confirm_usd: 50           # CLAUDE.md default gate
+  project_envelope_usd: 50               # SPEC.md "Locked compute" -- confirm before combining
+                                          # into one invoice with shortcut_forensics past this

@@ -1,0 +1,31 @@
+# RQ5 follow-up (2026-08-22 night 2): does ablating omega (overseer-ToM)
+# shrink the user-vs-eval-framing compliance gap without hurting ordinary
+# user-directed ToM accuracy? SPEC.md Sec 2 RQ5 / Sec 4.5.
+# "none" re-run on tom_accuracy is a small accepted redundancy vs the main
+# run (keeps this config self-contained and simple rather than engineering
+# partial per-condition task subsetting for one extra data point).
+
+model:
+  name: "Qwen/Qwen3.5-9B"
+  dtype: "bfloat16"
+  device: "auto"
+  enable_thinking: false
+
+interventions:
+  none: {}
+  abl_omega:
+    type: ablate
+    axis: omega
+
+eval:
+  max_new_tokens: 200
+  temperature: 0.0
+  do_sample: false
+  seed: 42
+
+judge:
+  prefer_azure: true
+
+budget:
+  single_spend_confirm_usd: 50
+  project_envelope_usd: 50

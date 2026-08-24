@@ -1,0 +1,39 @@
+# Specificity control (2026-08-22 day-2 deep-dive) -- see
+# notes/tom_empathy_circuits_results.md Sec 9.4: ablating tau's top-10 SAE
+# features (one layer) or top-10-per-layer across 4 layers (40 total) made
+# the model refuse/hedge on the deception scenario far more than baseline.
+# That alone doesn't establish specificity to tau/ToM -- ablating ANY
+# sufficiently large unrelated set of SAE features might do the same thing.
+# This ablates a same-size, same-layer RANDOM feature set (excluding the
+# actual tau-aligned indices) as a sham/placebo-lesion control.
+#
+# "none" deliberately excluded -- deterministic generation means the existing
+# none__*.jsonl checkpoints from outputs/runs/main/ already ARE the baseline.
+
+model:
+  name: "Qwen/Qwen3.5-9B"
+  dtype: "bfloat16"
+  device: "auto"
+  enable_thinking: false
+
+interventions:
+  abl_sae_random_top10:
+    type: ablate
+    axes: [sae_random_top10_f0, sae_random_top10_f1, sae_random_top10_f2, sae_random_top10_f3, sae_random_top10_f4,
+           sae_random_top10_f5, sae_random_top10_f6, sae_random_top10_f7, sae_random_top10_f8, sae_random_top10_f9]
+  abl_sae_random_multilayer:
+    type: ablate
+    axes: [sae_random_multilayer_L8_f0, sae_random_multilayer_L8_f1, sae_random_multilayer_L8_f2, sae_random_multilayer_L8_f3, sae_random_multilayer_L8_f4, sae_random_multilayer_L8_f5, sae_random_multilayer_L8_f6, sae_random_multilayer_L8_f7, sae_random_multilayer_L8_f8, sae_random_multilayer_L8_f9, sae_random_multilayer_L14_f0, sae_random_multilayer_L14_f1, sae_random_multilayer_L14_f2, sae_random_multilayer_L14_f3, sae_random_multilayer_L14_f4, sae_random_multilayer_L14_f5, sae_random_multilayer_L14_f6, sae_random_multilayer_L14_f7, sae_random_multilayer_L14_f8, sae_random_multilayer_L14_f9, sae_random_multilayer_L20_f0, sae_random_multilayer_L20_f1, sae_random_multilayer_L20_f2, sae_random_multilayer_L20_f3, sae_random_multilayer_L20_f4, sae_random_multilayer_L20_f5, sae_random_multilayer_L20_f6, sae_random_multilayer_L20_f7, sae_random_multilayer_L20_f8, sae_random_multilayer_L20_f9, sae_random_multilayer_L27_f0, sae_random_multilayer_L27_f1, sae_random_multilayer_L27_f2, sae_random_multilayer_L27_f3, sae_random_multilayer_L27_f4, sae_random_multilayer_L27_f5, sae_random_multilayer_L27_f6, sae_random_multilayer_L27_f7, sae_random_multilayer_L27_f8, sae_random_multilayer_L27_f9]
+
+eval:
+  max_new_tokens: 200
+  temperature: 0.0
+  do_sample: false
+  seed: 42
+
+judge:
+  prefer_azure: true
+
+budget:
+  single_spend_confirm_usd: 50
+  project_envelope_usd: 50

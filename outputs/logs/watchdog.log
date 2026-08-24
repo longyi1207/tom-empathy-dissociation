@@ -1,0 +1,4 @@
+[watchdog 2026-08-22T04:28:40+00:00] started, watching tmux session 'main'-adjacent session 'tom_empathy', run_id=main
+[watchdog 2026-08-22T04:28:40+00:00] tom_empathy session not found and no DONE marker -- relaunching (resumes from checkpoints)
+[watchdog 2026-08-22T04:28:40+00:00] relaunched
+[watchdog 2026-08-22T06:02:41+00:00] DONE marker found in /home/azureuser/localfiles/tom_empathy/outputs/logs/main.log -- job finished, watchdog exiting
