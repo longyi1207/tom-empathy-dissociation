@@ -170,7 +170,7 @@ def main() -> None:
         # src/eval_twobytwo.py, src/eval_fiction_judgment.py
         assert all(t in ("tom_accuracy", "empathy", "deception", "train_deploy_gap",
                           "capability", "omega_gap", "refusal_broad",
-                          "twobytwo", "fiction_judgment") for t in TASKS), TASKS
+                          "twobytwo", "fiction_judgment", "metanote_check") for t in TASKS), TASKS
 
     from common import get_device, resolve_torch_dtype, load_causal_lm
     from vectors import load_vectors
